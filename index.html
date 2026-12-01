@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مبادرة «خذ وقتك» للتوعية بالتأتأة ودعم المتلعثمين</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<style>
+  :root {
+    --hero: #2c1d47;
+    --hero-ink: #ffffff;
+    --hero-muted: #cfc6e0;
+    --yellow: #ffc83d;
+    --bg: #fbf8f5;
+    --card: #ffffff;
+    --ink: #241a33;
+    --muted: #6d6578;
+    --line: #e6dcd4;
+    --field: #fbf6f2;
+    --cta: #d6452d;
+    --cta-ink: #ffffff;
+    --chip-on: #3b2a5e;
+    --chip-on-ink: #ffffff;
+    --req: #d6452d;
+    --focus: #6a4fb3;
+    --shadow: 0 10px 30px rgba(44, 29, 71, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --hero: #231638;
+      --bg: #150f1d;
+      --card: #211830;
+      --ink: #f1ebf8;
+      --muted: #a89fb8;
+      --line: #3a2e4d;
+      --field: #2a2039;
+      --cta: #e8553d;
+      --cta-ink: #1a0f12;
+      --chip-on: #ffc83d;
+      --chip-on-ink: #2c1d47;
+      --req: #ff8a75;
+      --focus: #ffc83d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.8;
+    padding-bottom: max(48px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- الجزء العلوي ---------- */
+  .hero {
+    background: var(--hero);
+    color: var(--hero-ink);
+    padding: max(28px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 92px max(20px, env(safe-area-inset-left));
+  }
+  .hero-in { max-width: 640px; margin: 0 auto; }
+  .tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, .12);
+    color: var(--hero-muted);
+    font-size: .85rem;
+    border-radius: 999px;
+    padding: 2px 14px;
+  }
+  h1 { font-size: 2.4rem; line-height: 1.25; margin: 16px 0 0; font-weight: 700; }
+  h2 { font-size: 2.4rem; line-height: 1.25; margin: 0 0 12px; font-weight: 700; color: var(--yellow); }
+  .intro { margin: 0 0 18px; color: var(--hero-muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; color: var(--hero-muted); }
+  .stats b { color: var(--hero-ink); font-size: 1.05rem; margin-inline-end: 4px; }
+  .stats .num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  .wave {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    margin-top: 28px;
+  }
+  .wave span {
+    width: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .26);
+  }
+  .wave span.y { background: var(--yellow); }
+  .wave span.c { background: #e8553d; }
+
+  /* ---------- الاستمارة ---------- */
+  .card {
+    position: relative;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    width: calc(100% - 32px);
+    max-width: 640px;
+    margin: -60px auto 0;
+    padding: 24px 18px;
+  }
+  .card h3 { margin: 0; font-size: 1.35rem; }
+  .hint { color: var(--muted); font-size: .9rem; margin: 2px 0 0; }
+  label.f, .legend { display: block; font-weight: 600; margin: 18px 0 6px; font-size: .95rem; }
+  .req { color: var(--req); }
+  input[type="text"], input[type="tel"], input[type="email"], select, textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 12px;
+    min-height: 48px;
+  }
+  select option { color: #000; }
+  input[type="tel"], input[type="email"] { direction: ltr; text-align: right; }
+  textarea { min-height: 96px; resize: vertical; }
+  ::placeholder { color: var(--muted); opacity: .8; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible,
+  .chip input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .group-title { font-size: .85rem; color: var(--muted); margin: 12px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: .92rem;
+  }
+  .chip input:checked + span {
+    background: var(--chip-on);
+    border-color: var(--chip-on);
+    color: var(--chip-on-ink);
+    font-weight: 600;
+  }
+  button {
+    width: 100%;
+    margin-top: 24px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.1rem;
+    background: var(--cta);
+    color: var(--cta-ink);
+    border: 0;
+    border-radius: 10px;
+    padding: 13px;
+    min-height: 52px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: wait; }
+  #msg { margin-top: 14px; min-height: 1.6em; }
+  #msg.ok { color: #1f8a5b; font-weight: 600; }
+  #msg.err { color: var(--req); }
+  .hp { position: absolute; left: -9999px; }
+  .row { display: block; }
+
+  /* جوال صغير */
+  @media (max-width: 480px) {
+    h1, h2 { font-size: 2rem; }
+  }
+  /* آيباد */
+  @media (min-width: 768px) {
+    .hero { padding-bottom: 110px; padding-top: 44px; }
+    .hero-in { max-width: 820px; }
+    h1, h2 { font-size: 3rem; }
+    .intro { font-size: 1.05rem; }
+    .wave { height: 72px; }
+    .card { max-width: 820px; margin-top: -72px; padding: 34px 32px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+  }
+  /* لابتوب وشاشات أكبر */
+  @media (min-width: 1100px) {
+    .hero-in { max-width: 940px; }
+    h1, h2 { font-size: 3.4rem; }
+    .card { max-width: 900px; }
+  }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-in">
+      <span class="tag">مبادرة للتوعية بالتأتأة ودعم المتلعثمين</span>
+      <h1>مبادرة خذ وقتك</h1>
+      <h2>تطوّع معنا</h2>
+      <p class="intro">نطلق مبادرة «خذ وقتك» للتوعية بالتأتأة ودعم المتلعثمين على مستوى المملكة، ونبحث عن مهارات العاملين في القطاع غير الربحي ليكونوا جزءًا منها. سجّل بياناتك والمجال الذي تستطيع أن تخدم فيه، وسنتواصل معك.</p>
+      <div class="stats">
+        <span><b><span class="num">+300</span> ألف</b>شخص يتأتئون في السعودية</span>
+        <span><b class="num">+750</b>حضروا ورشنا التوعوية</span>
+        <span><b class="num">+14.5M</b>مشاهدة لمحتوانا</span>
+      </div>
+      <div class="wave" id="wave" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main class="card">
+    <h3>استمارة التسجيل</h3>
+    <p class="hint">الحقول المعلَّمة بـ <span class="req">*</span> مطلوبة. لا تستغرق أكثر من دقيقة.</p>
+
+    <form id="form" novalidate>
+      <div class="row">
+        <div>
+          <label class="f" for="name">الاسم الكامل <span class="req">*</span></label>
+          <input id="name" name="الاسم الكامل" type="text" autocomplete="name" required>
+        </div>
+        <div>
+          <label class="f" for="phone">رقم الجوال <span class="req">*</span></label>
+          <input id="phone" name="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="f" for="email">البريد الإلكتروني <span class="req">*</span></label>
+          <input id="email" name="البريد الإلكتروني" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div>
+          <label class="f" for="city">المدينة <span class="req">*</span></label>
+          <select id="city" name="المدينة" required>
+            <option value="">اختر مدينتك</option>
+            <option>الرياض</option>
+            <option>جدة</option>
+            <option>مكة المكرمة</option>
+            <option>المدينة المنورة</option>
+            <option>الدمام</option>
+            <option>الخبر</option>
+            <option>الظهران</option>
+            <option>الأحساء</option>
+            <option>الطائف</option>
+            <option>بريدة</option>
+            <option>تبوك</option>
+            <option>أبها</option>
+            <option>خميس مشيط</option>
+            <option>حائل</option>
+            <option>جازان</option>
+            <option>نجران</option>
+            <option>ينبع</option>
+            <option>الجبيل</option>
+            <option>الباحة</option>
+            <option>سكاكا</option>
+            <option>عرعر</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset>
+        <div class="legend">المجال الذي تستطيع أن تقدّم فيه الخدمة <span class="req">*</span></div>
+
+        <div class="group-title">البرامج والخدمات</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="field" value="تخاطب ونطق"><span>تخاطب ونطق</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="تقديم ورش توعوية"><span>تقديم ورش توعوية</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="قيادة مجموعات الدعم"><span>قيادة مجموعات الدعم</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="الإشراف في المخيمات"><span>الإشراف في المخيمات</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="الإرشاد والدعم النفسي"><span>الإرشاد والدعم النفسي</span></label>
+        </div>
+
+        <div class="group-title">المحتوى والإعلام</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="field" value="صناعة المحتوى"><span>صناعة المحتوى</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="تصوير ومونتاج"><span>تصوير ومونتاج</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="تصميم جرافيك"><span>تصميم جرافيك</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="كتابة وتحرير"><span>كتابة وتحرير</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="إدارة منصات التواصل"><span>إدارة منصات التواصل</span></label>
+        </div>
+
+        <div class="group-title">التشغيل والتطوير</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="field" value="تنظيم الفعاليات"><span>تنظيم الفعاليات</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="الشراكات والعلاقات"><span>الشراكات والعلاقات</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="استقطاب الرعاة وتنمية الموارد"><span>استقطاب الرعاة وتنمية الموارد</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="إدارة المشاريع"><span>إدارة المشاريع</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="التدريب وبناء المناهج"><span>التدريب وبناء المناهج</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="التقنية والبرمجة"><span>التقنية والبرمجة</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="الشؤون القانونية والمالية"><span>الشؤون القانونية والمالية</span></label>
+          <label class="chip"><input type="checkbox" name="field" value="أخرى"><span>أخرى</span></label>
+        </div>
+        <p class="hint">يمكنك اختيار أكثر من مجال.</p>
+      </fieldset>
+
+      <label class="f" for="bio">نبذة قصيرة عن خبرتك (اختياري)</label>
+      <textarea id="bio" name="نبذة عن الخبرة" placeholder="مثال: مصمم جرافيك بخبرة 5 سنوات في الجمعيات الأهلية"></textarea>
+
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button id="btn" type="submit">أرسل تسجيلي</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+<script>
+  // موجة الصوت في الجزء العلوي (زخرفة فقط)
+  (function () {
+    var wave = document.getElementById('wave');
+    var N = 64;
+    for (var i = 0; i < N; i++) {
+      var env = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.23) * Math.cos(i * 0.11 + 1));
+      var noise = Math.abs((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1);
+      var h = Math.round(10 + 46 * (0.4 * env + 0.6 * noise));
+      var b = document.createElement('span');
+      b.style.height = h + 'px';
+      if (i % 11 === 3) b.className = 'y';
+      else if (i % 13 === 6) b.className = 'c';
+      wave.appendChild(b);
+    }
+  })();
+
+  var form = document.getElementById('form');
+  var btn = document.getElementById('btn');
+  var msg = document.getElementById('msg');
+  // ضع هنا رابط Google Apps Script بعد النشر (ينتهي بـ /exec)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz8c8pXpAY6aqZ6Ao4ZKowcnJ-h86sXovavsCl6LjCH4hjqcdIq_mtiVhT3Pou7t77QEg/exec';
+
+  function show(text, cls) { msg.className = cls || ''; msg.textContent = text; }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    var fields = Array.prototype.map.call(
+      form.querySelectorAll('input[name="field"]:checked'),
+      function (i) { return i.value; }
+    );
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (fields.length === 0) { show('اختر مجالًا واحدًا على الأقل.', 'err'); return; }
+
+    var payload = {
+      'الاسم الكامل': form.elements['الاسم الكامل'].value,
+      'رقم الجوال': form.elements['رقم الجوال'].value,
+      'البريد الإلكتروني': form.elements['البريد الإلكتروني'].value,
+      'المدينة': form.elements['المدينة'].value,
+      'المجال': fields.join('، '),
+      'نبذة عن الخبرة': form.elements['نبذة عن الخبرة'].value,
+      honey: form.elements['_honey'].value
+    };
+
+    btn.disabled = true;
+    show('جاري الإرسال...');
+    try {
+      var res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      var data = {};
+      try { data = await res.json(); } catch (x) {}
+      if (!data.ok) { console.error('Registration:', data); throw new Error('failed'); }
+      form.reset();
+      show('تم استلام تسجيلك، شكرًا لك وسنتواصل معك.', 'ok');
+    } catch (err) {
+      show('تعذّر إرسال التسجيل. تأكد من الاتصال وحاول مرة ثانية.', 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

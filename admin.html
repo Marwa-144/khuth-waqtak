@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>إدارة التسجيلات - خذ وقتك</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --hero: #2c1d47; --hero-ink: #fff; --hero-muted: #cfc6e0;
+    --bg: #fbf8f5; --card: #fff; --ink: #241a33; --muted: #6d6578;
+    --line: #e6dcd4; --field: #fbf6f2; --cta: #d6452d; --cta-ink: #fff;
+    --head: #3b2a5e; --head-ink: #fff; --focus: #6a4fb3; --req: #d6452d;
+    --shadow: 0 10px 30px rgba(44, 29, 71, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --hero: #231638; --bg: #150f1d; --card: #211830; --ink: #f1ebf8; --muted: #a89fb8;
+      --line: #3a2e4d; --field: #2a2039; --cta: #e8553d; --cta-ink: #1a0f12;
+      --head: #ffc83d; --head-ink: #2c1d47; --focus: #ffc83d; --req: #ff8a75;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.7; padding-bottom: 48px;
+  }
+  header { background: var(--hero); color: var(--hero-ink); padding: 28px 20px 84px; }
+  .in { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 1.8rem; }
+  header p { margin: 4px 0 0; color: var(--hero-muted); }
+  .card {
+    background: var(--card); border-radius: 16px; box-shadow: var(--shadow);
+    width: calc(100% - 32px); max-width: 1100px; margin: -52px auto 0; padding: 22px 18px;
+  }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type="password"], input[type="search"] {
+    width: 100%; font: inherit; color: var(--ink); background: var(--field);
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; min-height: 48px;
+  }
+  input:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  button {
+    font: inherit; font-weight: 700; background: var(--cta); color: var(--cta-ink);
+    border: 0; border-radius: 10px; padding: 12px 20px; min-height: 48px; cursor: pointer;
+  }
+  button.alt { background: var(--head); color: var(--head-ink); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .login { max-width: 420px; margin: 0 auto; display: grid; gap: 14px; }
+  #msg { min-height: 1.5em; color: var(--req); }
+  .bar { display: grid; gap: 10px; margin-bottom: 14px; }
+  .count { color: var(--muted); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: .92rem; }
+  th { background: var(--head); color: var(--head-ink); text-align: right; padding: 10px 12px; white-space: nowrap; position: sticky; top: 0; }
+  td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  td.ltr { direction: ltr; text-align: right; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--field); }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+  [hidden] { display: none !important; }
+  @media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    header, .bar button, #q { display: none !important; }
+    body, .card { background: #fff !important; color: #000 !important; box-shadow: none !important; margin: 0 !important; width: 100% !important; }
+    .scroll { overflow: visible; border: 0; }
+    table { min-width: 0; font-size: 10px; }
+    th { position: static; background: #3b2a5e !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tr { break-inside: avoid; }
+  }
+  @media (min-width: 700px) {
+    .bar { grid-template-columns: 1fr auto auto auto; align-items: center; }
+    .bar .count { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>إدارة التسجيلات</h1>
+  <p>مبادرة «خذ وقتك»</p>
+</div></header>
+
+<main class="card">
+  <!-- تسجيل الدخول -->
+  <form id="login" class="login">
+    <div>
+      <label for="pw">كلمة المرور</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+    </div>
+    <button id="loginBtn" type="submit">عرض التسجيلات</button>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </form>
+
+  <!-- الجدول -->
+  <section id="panel" hidden>
+    <div class="bar">
+      <input id="q" type="search" placeholder="بحث بالاسم أو الجوال أو المدينة أو المجال...">
+      <button id="refresh" class="alt" type="button">تحديث</button>
+      <button id="dl" type="button">تحميل Excel</button>
+      <button id="pdf" class="alt" type="button">تحميل PDF</button>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden>لا توجد تسجيلات.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // ضع هنا نفس رابط Google Apps Script (ينتهي بـ /exec)
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbz8c8pXpAY6aqZ6Ao4ZKowcnJ-h86sXovavsCl6LjCH4hjqcdIq_mtiVhT3Pou7t77QEg/exec';
+
+  var password = '';
+  var headers = [];
+  var allRows = [];   // الأحدث أولًا
+  var shown = [];
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  async function load() {
+    var res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'list', password: password })
+    });
+    var data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'failed');
+    headers = data.headers;
+    allRows = data.rows.slice().reverse();
+  }
+
+  function render() {
+    var q = $('q').value.trim().toLowerCase();
+    shown = !q ? allRows : allRows.filter(function (r) {
+      return r.join(' ').toLowerCase().indexOf(q) !== -1;
+    });
+
+    var th = $('thead'); th.textContent = '';
+    headers.forEach(function (h) {
+      var c = document.createElement('th'); c.textContent = h; th.appendChild(c);
+    });
+
+    var tb = $('tbody'); tb.textContent = '';
+    shown.forEach(function (r) {
+      var tr = document.createElement('tr');
+      r.forEach(function (v, i) {
+        var td = document.createElement('td');
+        td.textContent = v;
+        if (i === 2 || i === 3) td.className = 'ltr';
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    $('empty').hidden = shown.length > 0;
+    $('count').textContent = 'عدد التسجيلات: ' + shown.length + (q ? ' من ' + allRows.length : '');
+  }
+
+  $('login').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = $('loginBtn'), msg = $('msg');
+    password = $('pw').value;
+    btn.disabled = true; msg.textContent = 'جاري التحميل...';
+    try {
+      await load();
+      $('login').hidden = true;
+      $('panel').hidden = false;
+      render();
+    } catch (err) {
+      msg.textContent = err.message === 'auth'
+        ? 'كلمة المرور غير صحيحة.'
+        : 'تعذّر الاتصال. تأكد من رابط السكربت وحاول مرة ثانية.';
+    } finally { btn.disabled = false; }
+  });
+
+  $('q').addEventListener('input', render);
+
+  $('refresh').addEventListener('click', async function () {
+    var b = $('refresh'); b.disabled = true;
+    try { await load(); render(); } catch (e) { alert('تعذّر التحديث.'); }
+    b.disabled = false;
+  });
+
+  $('pdf').addEventListener('click', function () { window.print(); }); // اختر «حفظ كـ PDF» من نافذة الطباعة
+
+  $('dl').addEventListener('click', function () {
+    var rows = [headers].concat(shown);   // يحمّل المعروض حاليًا (بعد البحث إن وُجد)
+    var ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 17 }, { wch: 24 }, { wch: 14 }, { wch: 28 }, { wch: 14 }, { wch: 40 }, { wch: 40 }];
+    // الجوال كنص عشان يبقى الصفر
+    for (var r = 1; r < rows.length; r++) {
+      var cell = ws[XLSX.utils.encode_cell({ r: r, c: 2 })];
+      if (cell) { cell.t = 's'; }
+    }
+    var wb = XLSX.utils.book_new();
+    wb.Workbook = { Views: [{ RTL: true }] };
+    XLSX.utils.book_append_sheet(wb, ws, 'التسجيلات');
+    var d = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(wb, 'تسجيلات-خذ-وقتك-' + d + '.xlsx');
+  });
+</script>
+</body>
+</html>
